@@ -2,85 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VectorEd Academy: Student SKILLS & Multi-Portfolio Tracker Dashboard</title>
-    
-    <!-- Tailwind CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VectorEd Academy - Student Package Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navyDark: '#0E1726',
-                        navyCard: '#1C2D4A',
-                        creamCard: '#FDFBD4',
-                        creamBorder: '#E5DF9E',
-                        goldAccent: '#F5A623',
-                        coralAccent: '#E74C3C',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: #0E1726;
-            color: #F8F9FA;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
-        /* Custom Student Card Container Style */
-        .student-card {
-            background-color: #FDFBD4;
-            color: #1C2D4A;
-            border: 2px solid #1C2D4A;
-            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        @media (min-width: 768px) {
-            .student-card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 15px 30px -5px rgba(245, 166, 35, 0.25), 0 10px 12px -5px rgba(0, 0, 0, 0.5);
-            }
-        }
-
-        /* Modal backdrop animation */
-        .modal-fadeIn {
-            animation: fadeIn 0.22s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        /* SVG Circular Progress Ring */
-        .progress-ring-circle {
-            transition: stroke-dashoffset 0.5s ease-in-out;
-            transform: rotate(-90deg);
-            transform-origin: 50% 50%;
-        }
-
-        /* Fast Pulse Animation for Skeleton Loading Screen */
         @keyframes pulse-fast {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.4; }
@@ -88,1138 +19,634 @@
         .animate-pulse-fast {
             animation: pulse-fast 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0E1726;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1C2D4A;
-            border-radius: 4px;
-            border: 1px solid #F5A623;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #F5A623;
-        }
+        @media (prefers-reduced-motion: reduce) { .animate-pulse-fast { animation: none; } }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
 
-    <!-- ========================================== -->
-    <!-- TOP NAVIGATION HEADER BAR                  -->
-    <!-- ========================================== -->
-    <header class="bg-[#1C2D4A] border-b-2 border-amber-500/40 px-3 sm:px-6 py-3.5 sticky top-0 z-40 shadow-xl">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            
-            <!-- Logo & Title -->
-            <div class="flex items-center space-x-3 text-left w-full sm:w-auto justify-between sm:justify-start">
-                <div class="flex items-center space-x-3">
-                    <img src="https://iili.io/ndL8PQj.png" alt="VectorEd Logo" class="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded-xl border-2 border-amber-500 shadow-md">
-                    <div>
-                        <h1 class="font-heading font-black text-lg sm:text-2xl text-white tracking-wide leading-tight">
-                            Vector<span class="text-amber-400">Ed</span> Academy
-                        </h1>
-                        <p class="text-[11px] sm:text-xs text-amber-200/80 font-medium">Student Package & Hours Tracking Dashboard</p>
-                    </div>
-                </div>
-
-                <!-- Total Students Badge (Mobile view right) -->
-                <div class="sm:hidden bg-slate-900/90 border border-slate-700 px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span id="totalStudentsCountMobile" class="text-amber-400 font-extrabold">...</span>
-                </div>
+    <!-- Header -->
+    <header class="bg-[#0B192C] border-b border-slate-800 shadow-lg px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center space-x-3">
+            <img src="https://iili.io/ndL8PQj.png" alt="VectorEd Academy Logo" class="w-12 h-12 object-cover rounded-xl border-2 border-amber-500 shadow-md">
+            <div>
+                <h1 class="text-2xl font-black tracking-wider text-white flex items-center gap-2">
+                    Vector<span class="text-amber-500">Ed</span> <span class="text-slate-300 font-normal text-lg">Academy</span>
+                </h1>
+                <p class="text-xs text-slate-400 tracking-wide font-medium">Student Package & Hours Tracking Dashboard</p>
             </div>
+        </div>
 
-            <!-- Header Action Controls & Badge -->
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto flex-wrap sm:flex-nowrap">
-                <!-- Package Tracker Quick Access Button -->
-                <a href="https://vectored-academy-package-tracker.netlify.app/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-extrabold px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-sky-600/20 border border-sky-400/40">
-                    <i class="fa-solid fa-clock-rotate-left text-xs"></i>
-                    <span>Package Tracker</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+        <div class="flex items-center gap-3">
+            <!-- VectorEd Skills Quick Access Button -->
+            <div class="relative group">
+                <a href="https://vectored-skills.netlify.app/" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-lg shadow-indigo-900/30">
+                    <i class="fa-solid fa-chart-line text-indigo-200"></i> VectorEd Skills
                 </a>
-
-                <!-- Total Students Badge (Desktop view) -->
-                <div class="hidden sm:flex bg-slate-900/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-200 items-center gap-2">
-                    <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Sync Status"></span>
-                    <span>Total Students: <span id="totalStudentsCount" class="text-amber-400 font-extrabold">...</span></span>
+                <div class="absolute right-0 top-full mt-2 w-64 bg-slate-800 border border-slate-700 text-slate-300 text-xs rounded-lg p-2.5 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-40">
+                    <p class="font-semibold text-amber-400 mb-1"><i class="fa-solid fa-circle-info"></i> Notice</p>
+                    These metrics are exclusive for students with <span class="text-white font-medium">Mastery</span> or <span class="text-white font-medium">Scholar's Package</span> only.
                 </div>
-
-                <!-- Admin Mode Login Button -->
-                <button id="adminLoginTriggerBtn" onclick="toggleAdminAuthModal()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
-                    <i class="fa-solid fa-lock text-xs" id="adminBtnIcon"></i>
-                    <span id="adminBtnLabel">🔒 Admin Login</span>
-                </button>
             </div>
+
+            <button id="adminTriggerBtn" onclick="handleAuthAction()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 shadow-lg shadow-amber-900/30">
+                <i class="fa-solid fa-lock" id="authIcon"></i> <span id="authBtnText">Admin Login</span>
+            </button>
         </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- ADMIN TOOLBAR BANNER (WHEN ACTIVE)         -->
-    <!-- ========================================== -->
-    <div id="adminToolbar" class="bg-amber-500/10 border-b border-amber-500/30 px-3 sm:px-6 py-2.5 hidden">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
-            <div class="flex items-center gap-2 text-amber-300 font-bold text-center sm:text-left">
-                <i class="fa-solid fa-user-shield text-amber-400"></i>
-                <span>ADMIN MASTER MODE ACTIVE</span>
-                <span id="syncStatusBadge" class="ml-2 px-2 py-0.5 rounded bg-slate-900 text-[10px] text-slate-300 border border-slate-700">Local Cache</span>
-            </div>
-            <div class="flex items-center justify-center flex-wrap gap-2 w-full sm:w-auto">
-                <button onclick="openAddStudentModal()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-user-plus"></i> + Add Student
-                </button>
-                <button onclick="openBackendConfigModal()" class="flex-1 sm:flex-none bg-sky-700 hover:bg-sky-600 text-white border border-sky-400/30 font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-cloud"></i> Cloud Sync
-                </button>
-                <button onclick="openChangeAdminPassModal()" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-key"></i> Pass
-                </button>
-                <button onclick="logoutAdmin()" class="bg-red-600/80 hover:bg-red-600 text-white font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MAIN CONTENT - STUDENT PORTFOLIO GRID       -->
-    <!-- ========================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 md:px-8 py-4 sm:py-8">
-        
-        <!-- Dashboard Intro Section -->
-        <div class="mb-5 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4 border-b border-slate-800 pb-3 sm:pb-4">
+    <!-- Main Content -->
+    <main class="flex-1 p-6 max-w-[1600px] w-full mx-auto flex flex-col">
+        <div class="mb-6 flex justify-between items-center flex-wrap gap-4">
             <div>
-                <h2 class="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-white flex items-center gap-2">
+                <h2 class="text-xl font-bold text-white flex items-center gap-2">
                     <span>Active Student Portfolios</span>
-                    <span id="realtimeBadge" class="text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate text-[10px] animate-spin"></i> Syncing Live
+                    <span id="syncStatusBadge" class="text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <i class="fa-solid fa-rotate text-[9px] animate-spin"></i> Syncing Live
                     </span>
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">Monitor remaining package hours, current topics, and weekly VectorEd SKILLS milestones.</p>
+                <p class="text-xs text-slate-400">Monitor remaining package hours and student academic details in real-time.</p>
             </div>
-            <div class="text-[11px] sm:text-xs text-slate-400 italic flex items-center gap-2">
-                <span>* Click <strong class="text-amber-400">"View SKILLS Report 📊"</strong> on any student card to view report.</span>
+            <div class="flex items-center gap-3">
+                <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-2 rounded-xl text-slate-300 font-medium">
+                    Total Students: <span id="totalStudentsCount" class="text-amber-400 font-bold">...</span>
+                </span>
+                <button id="changePasswordBtn" onclick="openPasswordModal()" class="hidden bg-slate-700 hover:bg-slate-600 text-amber-300 px-3 py-2 rounded-xl text-sm font-bold transition items-center gap-2">
+                    <i class="fa-solid fa-key"></i> Password
+                </button>
+                <button id="addPackageBtn" onclick="openAddModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-sm font-bold transition items-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-plus"></i> Add Package
+                </button>
             </div>
         </div>
 
         <!-- Student Cards Grid -->
-        <div id="studentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
-            <!-- Loading Skeletons rendered instantly before data loads -->
+        <div id="studentGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Loading Skeletons rendered instantly -->
         </div>
     </main>
 
-    <!-- ========================================== -->
-    <!-- FOOTER                                     -->
-    <!-- ========================================== -->
-    <footer class="bg-[#1C2D4A] border-t border-slate-800 text-slate-400 text-xs py-5 px-4 text-center mt-8 sm:mt-12">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            <div>
-                <strong class="text-slate-200">VectorEd Academy</strong> &copy; 2026. Confidential Student Multi-Portfolio Tracker.
-            </div>
-            <div class="flex items-center space-x-3 text-slate-400 text-[11px]">
-                <a href="https://vectored-academy-package-tracker.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline flex items-center gap-1 font-semibold">
-                    <i class="fa-solid fa-clock-rotate-left text-[10px]"></i> Package Tracker
-                </a>
-                <span>•</span>
-                <span>Santa Rosa City, Laguna</span>
-                <span>•</span>
-                <span class="text-amber-400">Full-Stack EdTech Architecture</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ========================================== -->
-    <!-- MODAL 1: PARENT PASSWORD AUTHENTICATION    -->
-    <!-- ========================================== -->
-    <div id="parentAuthModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500/60 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
-            <button onclick="closeParentAuthModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- Admin Authentication Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
             </button>
             <div class="text-center mb-5">
-                <div class="w-12 h-12 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto mb-2.5 text-xl">
-                    <i class="fa-solid fa-user-lock"></i>
-                </div>
-                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Parent Confidential Access</h3>
-                <p id="parentAuthStudentName" class="text-xs text-amber-400 font-bold mt-1">Student</p>
-                <p class="text-xs text-slate-400 mt-1.5">Enter the student-specific password provided by VectorEd Academy to view the SKILLS report.</p>
-            </div>
-
-            <form onsubmit="handleParentAuthSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Password</label>
-                    <input type="password" id="parentPasswordInput" autocomplete="current-password" maxlength="128" placeholder="Enter student password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    <p id="parentAuthErrorMsg" class="text-red-400 text-xs mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect password. Please try again.</p>
-                </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20 active:scale-98">
-                    Unlock SKILLS Report 📊
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 2: STUDENT SKILLS REPORT MODAL       -->
-    <!-- ========================================== -->
-    <div id="skillsReportModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-3xl p-4 sm:p-6 md:p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto modal-fadeIn">
-            
-            <button onclick="closeSkillsReportModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-xl p-2 z-10">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Student Modal Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-5 pr-8 sm:pr-0">
-                <div>
-                    <span id="reportModalPackageBadge" class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1">
-                        <i class="fa-solid fa-graduation-cap"></i> MASTERY PACKAGE
-                    </span>
-                    <h2 id="reportModalStudentName" class="font-heading font-black text-xl sm:text-2xl text-white">
-                        Student
-                    </h2>
-                    <p id="reportModalSubDetails" class="text-xs text-slate-400 mt-0.5">
-                        —
-                    </p>
-                </div>
-
-                <!-- Dynamic Week Selector Dropdown -->
-                <div class="flex items-center gap-2 mt-1 sm:mt-0">
-                    <label class="text-xs font-bold text-slate-300 whitespace-nowrap">Select Week:</label>
-                    <select id="reportWeekSelect" onchange="renderActiveWeekData()" class="bg-slate-800 border-2 border-amber-500/60 rounded-xl px-3 py-1.5 text-amber-400 font-bold text-xs sm:text-sm focus:outline-none focus:border-amber-400">
-                        <option value="week1">Week 1</option>
-                        <option value="week2">Week 2</option>
-                        <option value="week3">Week 3</option>
-                        <option value="week4">Week 4</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- TEACHER INSIGHTS CARD (PLACED FIRST ABOVE TABLE) -->
-            <div class="bg-slate-800/90 border border-amber-500/40 rounded-xl p-4 sm:p-5 mb-5 shadow-md">
-                <div class="flex items-center justify-between mb-2">
-                    <h3 class="font-heading font-bold text-xs sm:text-sm text-amber-400 flex items-center gap-2">
-                        <i class="fa-solid fa-lightbulb"></i> Teacher's Weekly Insights & Guidance 💡
-                    </h3>
-                    <span id="teacherInsightWeekLabel" class="text-[10px] sm:text-[11px] font-bold text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">Week 1</span>
-                </div>
-                <p id="reportTeacherFeedbackText" class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
-                    —
-                </p>
-            </div>
-
-            <!-- OFFICIAL VECTORED SKILLS KPI TABLE -->
-            <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden mb-5 shadow-inner">
-                <div class="bg-slate-800 px-3.5 py-2.5 border-b border-slate-700 flex items-center justify-between">
-                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-300">Official VectorEd SKILLS Matrix</span>
-                    <span class="text-[10px] text-amber-400 font-bold hidden sm:inline">Quantitative Performance Analytics</span>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm text-slate-200 divide-y divide-slate-800">
-                        <thead class="bg-slate-900/80 text-[11px] uppercase text-slate-400 font-semibold">
-                            <tr>
-                                <th class="py-2.5 px-3 sm:px-4">SKILLS Metric</th>
-                                <th class="py-2.5 px-2 sm:px-4 text-center">Score</th>
-                                <th class="py-2.5 px-3 sm:px-4 text-right">Benchmark</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-800/80 text-xs font-medium">
-                            <!-- Concept Mastery Score -->
-                            <tr class="hover:bg-slate-900/50 transition">
-                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
-                                    <i class="fa-solid fa-brain text-amber-400 mr-1.5"></i> Concept Mastery (CMS)
-                                </td>
-                                <td id="kpiCmsValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-amber-400 text-xs sm:text-sm">—</td>
-                                <td id="kpiCmsDetail" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">—</td>
-                            </tr>
-
-                            <!-- Accuracy Rate % -->
-                            <tr class="hover:bg-slate-900/50 transition">
-                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
-                                    <i class="fa-solid fa-bullseye text-emerald-400 mr-1.5"></i> Accuracy Rate
-                                </td>
-                                <td id="kpiAccuracyValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-emerald-400 text-xs sm:text-sm">—</td>
-                                <td class="py-2.5 px-3 sm:px-4 text-right text-emerald-400 font-bold text-[11px] sm:text-xs">High Precision</td>
-                            </tr>
-
-                            <!-- Effort & Compliance Score -->
-                            <tr class="hover:bg-slate-900/50 transition">
-                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
-                                    <i class="fa-solid fa-graduation-cap text-sky-400 mr-1.5"></i> Effort Score
-                                </td>
-                                <td id="kpiEffortValue" class="py-2.5 px-2 sm:px-4 text-center font-bold text-sky-300 text-xs sm:text-sm">—</td>
-                                <td id="kpiEffortText" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">—</td>
-                            </tr>
-
-                            <!-- Confidence Score -->
-                            <tr class="hover:bg-slate-900/50 transition">
-                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
-                                    <i class="fa-solid fa-gauge-high text-purple-400 mr-1.5"></i> Confidence Score
-                                </td>
-                                <td id="kpiConfidenceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-purple-300 text-xs sm:text-sm">—</td>
-                                <td class="py-2.5 px-3 sm:px-4 text-right text-purple-300 font-bold text-[11px] sm:text-xs">Strong Self-Efficacy</td>
-                            </tr>
-
-                            <!-- Pace -->
-                            <tr class="hover:bg-slate-900/50 transition">
-                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
-                                    <i class="fa-solid fa-stopwatch text-coralAccent mr-1.5"></i> Pace (min/question)
-                                </td>
-                                <td id="kpiPaceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-red-400 text-xs sm:text-sm">—</td>
-                                <td class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">Target: &lt; 3.0 min/q</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Admin Action Bar inside Modal -->
-            <div id="adminModalControlBar" class="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 hidden">
-                <div class="text-xs text-amber-300 font-bold text-center sm:text-left">
-                    <i class="fa-solid fa-pen-to-square mr-1"></i> Admin Mode: Update scores for this week
-                </div>
-                <button onclick="openEditSkillsScoresModal()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-lg transition shadow-md">
-                    ✏️ Edit Week Scores & Feedback
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 3: ADMIN MASTER LOGIN MODAL          -->
-    <!-- ========================================== -->
-    <div id="adminLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
-            <button onclick="closeAdminLoginModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="text-center mb-5">
-                <div class="w-12 h-12 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-full flex items-center justify-center mx-auto mb-2.5 text-xl">
+                <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-2 text-xl border border-amber-500/30">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Admin Master Authentication</h3>
-                <p class="text-xs text-slate-400 mt-1">Secure server verification</p>
+                <h3 class="text-xl font-bold text-white">Admin Access Required</h3>
+                <p class="text-xs text-slate-400 mt-1">Enter admin password to modify student packages.</p>
             </div>
-
-            <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Master Password</label>
-                    <input type="password" id="adminPasswordInput" autocomplete="current-password" maxlength="128" placeholder="Enter master password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    <p id="adminLoginErrorMsg" class="text-red-400 text-xs mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect master password. Try again.</p>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Password</label>
+                    <input type="password" id="adminPasswordInput" autocomplete="current-password" maxlength="128" placeholder="Enter password..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <p id="loginErrorMsg" class="text-red-400 text-xs mt-1.5 hidden">Incorrect password. Please try again.</p>
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20 active:scale-98">
-                    Authenticate Admin Access
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-lg transition text-sm shadow-lg shadow-amber-900/30">
+                    Authenticate Admin
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL 4: CHANGE ADMIN PASSWORD & QUESTION  -->
-    <!-- ========================================== -->
-    <div id="changeAdminPassModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
-            <button onclick="closeChangeAdminPassModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- Add/Edit Student Modal -->
+    <div id="studentModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <div class="mb-4">
-                <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
-                    <i class="fa-solid fa-key text-amber-400"></i> Change Master Password
+            <div class="mb-5">
+                <h3 id="modalTitle" class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-amber-500"></i> Add Student Package
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">Confirm your current master password.</p>
+                <p class="text-xs text-slate-400 mt-1">Configure student package metrics and profile details.</p>
             </div>
-
-            <form onsubmit="handleChangeAdminPassSubmit(event)" class="space-y-3.5">
+            
+            <form id="studentForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <input type="hidden" id="studentId">
+                
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Current Master Password</label>
-                    <input type="password" id="currentAdminPassInput" autocomplete="current-password" placeholder="Enter current password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Package Name</label>
+                    <input type="text" id="packageName" placeholder="e.g. Standard Package (C1)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">New Master Password</label>
-                    <input type="password" id="newAdminPassInput" minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                </div>
-
-                <p id="changeAdminPassMsg" class="text-xs font-medium"></p>
-
-                <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeChangeAdminPassModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Update Password</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 5: ADD / EDIT STUDENT PORTFOLIO      -->
-    <!-- ========================================== -->
-    <div id="addStudentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl relative my-auto max-h-[88vh] overflow-y-auto modal-fadeIn">
-            <button onclick="closeAddStudentModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="mb-4">
-                <h3 id="addStudentModalTitle" class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
-                    <i class="fa-solid fa-user-plus text-amber-400"></i> Add New Student Portfolio
-                </h3>
-            </div>
-
-            <form onsubmit="handleAddStudentSubmit(event)" class="space-y-3 text-xs">
-                <input type="hidden" id="editStudentId">
-
-                <div>
-                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Full Name</label>
-                    <input type="text" id="formStudentName" placeholder="e.g. JUAN DELA CRUZ" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">School</label>
-                        <input type="text" id="formSchool" placeholder="e.g. UP Diliman" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Remaining Hours</label>
+                        <input type="number" id="remainingHours" placeholder="e.g. 60" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required min="0" step="0.5">
                     </div>
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Grade / Year Level</label>
-                        <input type="text" id="formGrade" placeholder="e.g. Freshman / Grade 11" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Total Hours</label>
+                        <input type="number" id="totalHours" placeholder="e.g. 80" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required min="1" step="0.5">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Name</label>
+                    <input type="text" id="studentName" placeholder="e.g. Alex Johnson" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">School or University</label>
+                    <input type="text" id="school" placeholder="e.g. Cambridge High School" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Avatar Image URL</label>
+                    <input type="url" id="studentAvatar" placeholder="https://iili.io/ndL8PQj.png" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Subject</label>
-                        <input type="text" id="formSubject" placeholder="e.g. ADVANCED CALCULUS" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Year Level</label>
+                        <input type="text" id="yearLevel" placeholder="e.g. Grade 11" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                     </div>
                     <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Learning Mode</label>
-                        <select id="formMode" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Modality</label>
+                        <select id="modality" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm">
                             <option value="Online">Online</option>
                             <option value="Face to Face">Face to Face</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                    <div class="col-span-3 sm:col-span-1">
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Package Tier</label>
-                        <select id="formPackage" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-xs sm:text-sm">
-                            <option value="FOUNDATIONS PACKAGE">FOUNDATIONS (4 hrs)</option>
-                            <option value="MASTERY PACKAGE">MASTERY (7 hrs)</option>
-                            <option value="SCHOLAR'S PACKAGE">SCHOLAR'S (10 hrs)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Remaining Hrs</label>
-                        <input type="number" step="0.5" id="formRemainingHours" min="0" max="20" placeholder="4.5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Total Hours</label>
-                        <input type="number" step="0.5" id="formTotalHours" min="0.5" max="20" placeholder="7" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
-                </div>
-
                 <div>
-                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1" id="parentPasswordLabel">Parent Specific Password</label>
-                    <input type="password" id="formParentPass" minlength="10" maxlength="128" autocomplete="new-password" placeholder="At least 10 characters" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-amber-400 font-bold focus:outline-none focus:border-amber-500 text-sm" required>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Course / Subjects</label>
+                    <input type="text" id="course" placeholder="e.g. Algebra, English, Physics" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                 </div>
 
-                <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Save Student</button>
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-700">
+                    <button type="button" onclick="closeModals()" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold transition shadow-lg shadow-amber-900/30">Save Package</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL 6: EDIT WEEKLY SKILLS SCORES         -->
-    <!-- ========================================== -->
-    <div id="editSkillsScoresModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl relative my-auto max-h-[88vh] overflow-y-auto modal-fadeIn">
-            <button onclick="closeEditSkillsScoresModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="mb-4">
-                <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-amber-400"></i> Edit SKILLS Data (<span id="editWeekTitleLabel">Week 1</span>)
-                </h3>
-            </div>
-
-            <form onsubmit="handleEditSkillsScoresSubmit(event)" class="space-y-3 text-xs">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Correct Questions</label>
-                        <input type="number" id="editCorrectInput" min="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Total Questions</label>
-                        <input type="number" id="editTotalInput" min="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
+    <!-- Admin password reset (requires a valid session + current password) -->
+    <div id="passwordModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl relative">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition" aria-label="Close"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-key text-amber-500 mr-2"></i> Change Admin Password</h3>
+            <form id="passwordForm" onsubmit="handlePasswordChange(event)" class="space-y-4">
+                <div><label for="currentPassword" class="block text-xs text-slate-300 mb-1 font-semibold">Current password</label>
+                    <input type="password" id="currentPassword" autocomplete="current-password" maxlength="128" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
                 </div>
-
-                <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Effort (1-5)</label>
-                        <input type="number" id="editEffortInput" min="1" max="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Confidence (1-5)</label>
-                        <input type="number" id="editConfidenceInput" min="1" max="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
-                    <div>
-                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Pace (min/q)</label>
-                        <input type="number" step="0.1" id="editPaceInput" min="0.1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
-                    </div>
+                <div><label for="newPassword" class="block text-xs text-slate-300 mb-1 font-semibold">New password (12+ characters)</label>
+                    <input type="password" id="newPassword" autocomplete="new-password" minlength="12" maxlength="128" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
                 </div>
-
-                <div>
-                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Teacher's Weekly Feedback</label>
-                    <textarea id="editTeacherFeedbackInput" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500 text-xs" required></textarea>
-                </div>
-
-                <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeEditSkillsScoresModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Save Week Entry</button>
-                </div>
+                <p id="passwordChangeError" class="text-red-400 text-xs hidden" role="alert"></p>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-lg text-sm">Update Password</button>
             </form>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL 7: GOOGLE APPS SCRIPT CLOUD CONFIG   -->
-    <!-- ========================================== -->
-    <div id="backendConfigModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-sky-500 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
-            <button onclick="closeBackendConfigModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="mb-4">
-                <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
-                    <i class="fa-solid fa-cloud text-sky-400"></i> Google Apps Script Backend
-                </h3>
-                <p class="text-xs text-slate-400 mt-1">The deployment URL is configured in the HTML. Pull the latest records securely from the connected spreadsheet.</p>
-            </div>
-
-            <form onsubmit="handleBackendConfigSubmit(event)" class="space-y-3.5 text-xs">
-                <div>
-                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Web App URL (/exec)</label>
-                    <input type="url" id="gasUrlInput" readonly placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sky-300 focus:outline-none focus:border-sky-500 text-xs">
-                </div>
-
-                <p id="backendConfigMsg" class="text-xs font-medium"></p>
-
-                <div class="flex items-center justify-between gap-2 pt-2">
-                    <button type="button" onclick="forcePullFromCloud()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 font-bold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate"></i> Pull Data
-                    </button>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="closeBackendConfigModal()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold transition">Close</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 8: CUSTOM DELETE CONFIRMATION        -->
-    <!-- ========================================== -->
-    <div id="deleteConfirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-red-500 rounded-2xl w-full max-w-sm p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn text-center">
-            <div class="w-12 h-12 bg-red-500/20 text-red-400 border border-red-500/40 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
-                <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <h3 class="font-heading font-extrabold text-lg text-white">Remove Student Portfolio?</h3>
-            <p id="deleteConfirmText" class="text-xs text-slate-300 mt-1.5 mb-5">Are you sure you want to remove this student?</p>
-            <div class="flex items-center justify-center gap-3">
-                <button onclick="closeDeleteConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
-                <button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition">Yes, Remove</button>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- ========================================== -->
-    <!-- JAVASCRIPT ENGINE & CLOUD BACKEND SYNC     -->
-    <!-- ========================================== -->
+    <!-- Application Script Logic -->
     <script>
-        // =========================================================================
-        // GOOGLE APPS SCRIPT BACKEND CONFIGURATION
-        // Paste your deployed Google Apps Script Web App URL inside the quotes below
-        // so all parents & devices load live data automatically without setup:
-        // =========================================================================
-        const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxKIUvMy-GAKcAE44o9Smpmi5oou-F4LaNj3z2SalD04U7ndQM5RhJmDR9bAo_i5Pxt/exec"; 
-
-        // The Web App URL is public configuration, not a secret.
-        // Never accept a backend URL from browser storage.
-        const gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
-        let studentsList = [];
-        let isAdminLoggedIn = false;
+        // This endpoint belongs to the Package Tracker, not SKILLS.
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwkEqyOj6pZbf7L2esIY8tFz3pgY0FFUXOrX8JSQrkhtC9VcLWKYIvOi0cwJNwvJTHR/exec";
+        const API_ID = 'vectored-package-tracker-v2';
+        let isAdmin = false;
         let adminToken = null;
         let sessionTimer = null;
-        let activeStudentForModal = null;
-        let activeStudentForAuth = null;
-        let pendingDeleteStudentId = null;
-        let adminBusy = false;
-        let publicLoadId = 0;
-
+        let studentsData = [];
+        let editingRevision = '';
+        let operationBusy = false;
+        let loginPending = false;
+        let loadGeneration = 0;
+        let loginGeneration = 0;
+        let dataReady = false;
         const $ = id => document.getElementById(id);
         const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        function clearLegacyStorage() {
+        function safeAvatar(value) {
             try {
-                ['vectorEd_adminPass','vectorEd_studentsList','vectorEd_gasUrl'].forEach(key => localStorage.removeItem(key));
+                const parsed = new URL(value);
+                if(parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
             } catch (_) {}
+            return 'https://iili.io/ndL8PQj.png';
         }
         document.addEventListener('DOMContentLoaded', () => {
-            clearLegacyStorage();
+            // Remove the old insecure offline password and student snapshot.
+            try { localStorage.removeItem('ve_admin_pass'); localStorage.removeItem('student_packages'); } catch (_) {}
             renderLoadingSkeletons();
-            fetchFromGoogleSheets();
+            updateAdminUI();
+            fetchStudentsDataDirect();
         });
 
         function renderLoadingSkeletons() {
             const grid = document.getElementById('studentGrid');
-            document.getElementById('totalStudentsCount').innerText = '...';
-            document.getElementById('totalStudentsCountMobile').innerText = '...';
-
             let skeletons = '';
             for (let i = 0; i < 6; i++) {
                 skeletons += `
-                <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-between animate-pulse-fast">
-                    <div>
-                        <div class="flex items-start justify-between gap-2.5 mb-3">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-700 flex items-center justify-center bg-slate-800/80 flex-shrink-0">
-                                <div class="w-8 h-3 bg-slate-700 rounded"></div>
-                            </div>
-                            <div class="flex-1 flex flex-col items-end space-y-2 pt-1">
-                                <div class="h-5 bg-slate-700 rounded-full w-28"></div>
-                                <div class="h-3.5 bg-slate-700/80 rounded w-32"></div>
-                                <div class="h-2.5 bg-slate-700/60 rounded w-24"></div>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-900/50 border border-slate-700/60 rounded-xl p-3 space-y-2.5 mb-3.5">
-                            <div class="h-4 bg-slate-700 rounded w-3/4"></div>
-                            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-700/50">
-                                <div class="h-3 bg-slate-700/70 rounded w-full"></div>
-                                <div class="h-3 bg-slate-700/70 rounded w-5/6"></div>
-                                <div class="h-3 bg-slate-700/70 rounded w-4/5 col-span-2"></div>
-                                <div class="h-3 bg-slate-700/70 rounded w-1/2 col-span-2"></div>
-                            </div>
+                <div class="bg-slate-800/60 border border-slate-700 rounded-3xl p-6 flex flex-col justify-between animate-pulse-fast">
+                    <div class="flex flex-col items-center my-3">
+                        <div class="w-36 h-36 rounded-full border-8 border-slate-700 flex items-center justify-center bg-slate-800">
+                            <div class="w-16 h-4 bg-slate-700 rounded"></div>
                         </div>
                     </div>
-
-                    <div class="h-9 bg-slate-700/80 rounded-xl w-full"></div>
+                    <div class="space-y-3 mt-4">
+                        <div class="h-5 bg-slate-700 rounded w-3/4"></div>
+                        <div class="h-4 bg-slate-700/80 rounded w-1/2"></div>
+                        <div class="space-y-2 pt-3 border-t border-slate-700">
+                            <div class="h-3 bg-slate-700/60 rounded w-full"></div>
+                            <div class="h-3 bg-slate-700/60 rounded w-5/6"></div>
+                            <div class="h-3 bg-slate-700/60 rounded w-2/3"></div>
+                        </div>
+                    </div>
                 </div>`;
             }
             grid.innerHTML = skeletons;
         }
 
-        function setSyncIndicator(state, text) {
-            const badge = document.getElementById('syncStatusBadge');
-            const realtime = document.getElementById('realtimeBadge');
-            if (state === 'syncing') {
-                badge.innerText = text || 'Syncing...';
-                badge.className = 'ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-[10px] text-amber-300 border border-amber-500/40';
-                realtime.className = 'text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md flex items-center gap-1.5';
-                realtime.innerHTML = '<i class="fa-solid fa-rotate text-[10px] animate-spin"></i> Syncing Live';
-            } else if (state === 'synced') {
-                badge.innerText = text || 'Cloud Synced';
-                badge.className = 'ml-2 px-2 py-0.5 rounded bg-emerald-500/20 text-[10px] text-emerald-300 border border-emerald-500/40';
-                realtime.className = 'text-[10px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md flex items-center gap-1.5';
-                realtime.innerHTML = '<i class="fa-solid fa-circle-check text-[10px]"></i> Live Sync Active';
-            } else if (state === 'error') {
-                badge.innerText = text || 'Offline / Error';
-                badge.className = 'ml-2 px-2 py-0.5 rounded bg-red-500/20 text-[10px] text-red-300 border border-red-500/40';
-                realtime.className = 'text-[10px] sm:text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600 px-2 py-0.5 rounded-md flex items-center gap-1.5';
-                realtime.innerHTML = '<i class="fa-solid fa-database text-[10px]"></i> Unavailable';
-            } else {
-                badge.innerText = text || 'Local Cache';
-                badge.className = 'ml-2 px-2 py-0.5 rounded bg-slate-900 text-[10px] text-slate-300 border border-slate-700';
-                realtime.className = 'text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md';
-                realtime.innerText = 'Real-time';
-            }
+        function status(state) {
+            const badge = $('syncStatusBadge');
+            const base = 'text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1 border ';
+            const settings = {
+                loading:['bg-amber-500/20 text-amber-400 border-amber-500/30','<i class="fa-solid fa-rotate text-[9px] animate-spin"></i> Syncing Live'],
+                saving:['bg-amber-500/20 text-amber-400 border-amber-500/30','<i class="fa-solid fa-rotate text-[9px] animate-spin"></i> Saving...'],
+                live:['bg-emerald-500/20 text-emerald-400 border-emerald-500/30','<i class="fa-solid fa-circle-check text-[9px]"></i> Live Sync Active'],
+                error:['bg-red-500/20 text-red-300 border-red-500/30','<i class="fa-solid fa-triangle-exclamation text-[9px]"></i> Connection Error'],
+                uncertain:['bg-red-500/20 text-red-300 border-red-500/30','<i class="fa-solid fa-triangle-exclamation text-[9px]"></i> Save Not Confirmed']
+            };
+            badge.className=base+settings[state][0];
+            badge.innerHTML=settings[state][1];
         }
-
-        async function api(action, fields = {}, get = false) {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 30000);
+        async function requestApi(action,fields={},isGet=false) {
+            const controller=new AbortController();
+            const timer=setTimeout(()=>controller.abort(),30000);
             try {
-                const url = get ? gasWebAppUrl + '?action=' + encodeURIComponent(action) + '&t=' + Date.now() : gasWebAppUrl;
-                const response = await fetch(url, get ? {signal:controller.signal,cache:'no-store'} : {
-                    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-                    body:JSON.stringify({action,...fields}), signal:controller.signal
+                const url=isGet?WEB_APP_URL+'?action='+encodeURIComponent(action)+'&t='+Date.now():WEB_APP_URL;
+                const response=await fetch(url,isGet?{
+                    method:'GET',cache:'no-store',redirect:'follow',signal:controller.signal
+                }:{
+                    method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},
+                    body:JSON.stringify({action,...fields}),signal:controller.signal
                 });
-                if (!response.ok) throw new Error('Unable to reach the server. Please retry.');
-                const result = await response.json();
-                if (result.apiVersion !== 2) throw new Error('Secure backend v2 is not deployed. Contact VectorEd Academy.');
-                if (result.status !== 'success') {
-                    const error = new Error(result.message || 'Request failed.');
-                    error.code = result.code;
-                    throw error;
+                if(!response.ok) throw new Error('Could not reach the Package Tracker backend.');
+                const result=await response.json();
+                if(result.api!==API_ID) throw new Error('Wrong or outdated backend. Deploy the secure Package Tracker Code.gs.');
+                if(result.status!=='success') {
+                    const error=new Error(result.message || 'The request failed.');
+                    error.code=result.code; throw error;
                 }
                 return result;
-            } catch (error) {
-                if (error.name === 'AbortError') throw new Error('Server request timed out. Please retry.');
-                if (error instanceof SyntaxError || error instanceof TypeError) throw new Error('Cannot connect to the secure backend. Please retry.');
+            } catch(error) {
+                if(error.name==='AbortError') throw new Error('Request timed out. Check the connection and refresh before retrying.');
+                if(error instanceof TypeError || error instanceof SyntaxError) throw new Error('Unable to connect to the secure Package Tracker backend.');
                 throw error;
-            } finally { clearTimeout(timeout); }
+            } finally { clearTimeout(timer); }
         }
-        function updateTotalStudentsBadge() {
-            $('totalStudentsCount').innerText = studentsList.length;
-            $('totalStudentsCountMobile').innerText = studentsList.length;
-        }
+        function canEdit() { return isAdmin && !!adminToken && dataReady && !operationBusy; }
         function setRecords(records) {
-            studentsList = records;
-            renderStudentGrid();
-            updateTotalStudentsBadge();
+            if(!Array.isArray(records)) throw new Error('Invalid student data from server.');
+            studentsData=records;
+            dataReady=true;
+            renderStudents();
         }
-        async function fetchFromGoogleSheets() {
-            const loadId = ++publicLoadId;
-            setSyncIndicator('syncing','Loading Cloud...');
+        function showConnectionError() {
+            studentsData=[];
+            dataReady=false;
+            $('totalStudentsCount').textContent='—';
+            $('studentGrid').innerHTML='<div class="col-span-full text-center py-12 bg-slate-800/50 border border-slate-700 rounded-2xl"><p class="text-slate-300 text-sm">Unable to load the secure Package Tracker.</p><button onclick="fetchStudentsDataDirect()" class="mt-4 rounded-lg px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm">Try again</button></div>';
+            status('error');
+        }
+        async function fetchStudentsDataDirect() {
+            if(operationBusy) return;
+            const generation=++loadGeneration;
+            const useAdmin=isAdmin && !!adminToken;
+            const token=adminToken;
+            dataReady=false;
+            renderLoadingSkeletons();
+            $('totalStudentsCount').textContent='...';
+            status('loading');
             try {
-                const result = await api('publicList',{},true);
-                if (loadId !== publicLoadId || isAdminLoggedIn) return false;
+                const result=useAdmin?await requestApi('adminList',{token}):await requestApi('publicList',{},true);
+                if(generation!==loadGeneration || token!==adminToken) return;
                 setRecords(result.students);
-                setSyncIndicator('synced','Cloud Synced');
-                return true;
-            } catch (error) {
-                if (loadId !== publicLoadId || isAdminLoggedIn) return false;
-                studentsList = [];
-                updateTotalStudentsBadge();
-                $('studentGrid').innerHTML = '<div class="col-span-full rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center text-slate-300 text-sm">Unable to load the secure dashboard.<button onclick="renderLoadingSkeletons(); fetchFromGoogleSheets()" class="block mx-auto mt-4 rounded-xl bg-amber-500 px-4 py-2 font-bold text-slate-950">Try again</button></div>';
-                setSyncIndicator('error','Connection failed');
-                return false;
+                status('live');
+            } catch(error) {
+                if(generation!==loadGeneration || token!==adminToken) return;
+                if(error.code==='UNAUTHORIZED') { logoutAdmin(false); return; }
+                showConnectionError();
             }
         }
         function setFormBusy(form,busy) {
-            const btn = form.querySelector('[type="submit"]');
-            if (btn) { btn.disabled = busy; btn.style.opacity = busy ? '.6' : ''; }
+            const button=form.querySelector('[type="submit"]');
+            if(button) { button.disabled=busy; button.style.opacity=busy?'.6':''; }
         }
-        function showError(id,message) {
-            const el=$(id);
-            el.textContent=message;
-            el.classList.remove('hidden');
-        }
-        function requireAdminUi() { return isAdminLoggedIn && !!adminToken; }
         async function adminRequest(action,fields={}) {
-            if (!requireAdminUi()) throw new Error('Please log in as admin.');
-            const originalToken=adminToken;
+            if(!isAdmin || !adminToken) throw new Error('Please log in as admin.');
+            const token=adminToken;
             try {
-                const result=await api(action,{...fields,token:originalToken});
-                if (adminToken!==originalToken) throw new Error('Session closed. Reload the dashboard to check the latest records.');
-                return result;
+                const response=await requestApi(action,{...fields,token});
+                if(adminToken!==token) throw new Error('Admin session closed. Refresh before making further changes.');
+                return response;
             } catch(error) {
-                if(error.code==='UNAUTHORIZED' && adminToken===originalToken) logoutAdmin(false);
+                if(error.code==='UNAUTHORIZED' && adminToken===token) logoutAdmin(false);
                 throw error;
             }
         }
-        async function saveAdmin(action, fields, onSuccess, form) {
-            if (!requireAdminUi() || adminBusy) return;
-            const token=adminToken;
-            adminBusy=true;
-            if(form) setFormBusy(form,true);
-            setSyncIndicator('syncing','Saving to Cloud...');
-            try {
-                const result=await adminRequest(action,fields);
-                if(result.students) setRecords(result.students);
-                setSyncIndicator('synced','Cloud Synced');
-                onSuccess(result);
-            } catch(error) {
-                if(adminToken===token) setSyncIndicator('error','Save not confirmed');
-                alert(error.message);
-            } finally {
-                adminBusy=false;
-                if(form) setFormBusy(form,false);
+        function handleAuthAction() {
+            if(operationBusy || loginPending) return;
+            if(isAdmin) {
+                if(confirm('Do you want to log out of Admin mode?')) logoutAdmin();
+            } else {
+                $('adminPasswordInput').value='';
+                $('loginErrorMsg').classList.add('hidden');
+                $('loginModal').classList.remove('hidden');
+                loginGeneration++;
             }
         }
-        // Cloud Sync is a read-only endpoint configuration, with an authenticated refresh.
-        function openBackendConfigModal() {
-            if(!requireAdminUi()) return;
-            $('gasUrlInput').value=gasWebAppUrl;
-            $('backendConfigMsg').innerText='';
-            $('backendConfigModal').classList.remove('hidden');
-        }
-        function closeBackendConfigModal() { $('backendConfigModal').classList.add('hidden'); }
-        function handleBackendConfigSubmit(event) { event.preventDefault(); }
-        async function forcePullFromCloud() {
-            if(!requireAdminUi() || adminBusy) return;
-            const msg=$('backendConfigMsg');
-            msg.textContent='Pulling latest records...';
-            try {
-                const result=await adminRequest('adminList');
-                setRecords(result.students);
-                setSyncIndicator('synced','Cloud Synced');
-                msg.textContent='Successfully pulled latest records.';
-            } catch(error) { msg.textContent=error.message; }
-        }
-
-        function renderStudentGrid() {
-            const grid = document.getElementById('studentGrid');
-            grid.innerHTML = '';
-            if (!studentsList.length) {
-                grid.innerHTML = '<div class="col-span-full rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center text-slate-300 text-sm">No active student portfolios yet.</div>';
-                return;
-            }
-
-            studentsList.forEach(student => {
-                let totalCorrect = 0;
-                let totalQuestions = 0;
-                Object.values(student.weeks || {}).forEach(w => {
-                    if (!w || typeof w !== 'object') return;
-                    totalCorrect += Number(w.correct) || 0;
-                    totalQuestions += Number(w.total) || 0;
-                });
-                const overallCms = Math.max(0, Math.min(100, Number.isFinite(student.overallCms) ? student.overallCms : (totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0)));
-
-                const circumference = 226;
-                const offset = circumference - (overallCms / 100) * circumference;
-
-                const cardHtml = `
-                    <div class="student-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
-                        
-                        <!-- Top Section: Gauge + Package Badge -->
-                        <div>
-                            <div class="flex items-start justify-between gap-2.5 mb-3">
-                                
-                                <!-- Circular Gauge -->
-                                <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center">
-                                    <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80">
-                                        <circle cx="40" cy="40" r="36" stroke="#E5DF9E" stroke-width="7" fill="transparent"/>
-                                        <circle cx="40" cy="40" r="36" stroke="#E74C3C" stroke-width="7" fill="transparent"
-                                                stroke-linecap="round"
-                                                class="progress-ring-circle"
-                                                style="stroke-dasharray: ${circumference}; stroke-dashoffset: ${offset};"/>
-                                    </svg>
-                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                        <span class="text-xs sm:text-sm font-black text-[#1C2D4A] leading-none">${overallCms}%</span>
-                                        <span class="text-[8px] sm:text-[9px] font-bold text-slate-700 leading-none mt-0.5">MASTERY</span>
-                                    </div>
-                                </div>
-
-                                <!-- Package Badge & Hours -->
-                                <div class="text-right flex-1">
-                                    <span class="inline-block bg-[#1C2D4A] text-amber-400 text-[9px] sm:text-[10px] font-black px-2 sm:px-2.5 py-1 rounded-full border border-amber-500/40 uppercase tracking-wider">
-                                        🎓 ${escapeHtml(student.packageTier)}
-                                    </span>
-                                    <div class="mt-1.5 sm:mt-2 text-xs font-extrabold text-red-600">
-                                        Remaining Hours: ${escapeHtml(student.remainingHours)} / ${escapeHtml(student.totalHours)}
-                                    </div>
-                                    <div class="text-[10px] text-slate-600 font-bold mt-0.5">
-                                        Overall Progress Level
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Student Info Section -->
-                            <div class="bg-white/80 border border-[#E5DF9E] rounded-xl p-3 space-y-1.5 mb-3.5 text-xs">
-                                <div class="font-black text-xs sm:text-sm text-[#1C2D4A] flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
-                                    <i class="fa-solid fa-user-graduate text-amber-600"></i>
-                                    <span class="truncate">${escapeHtml(student.name)}</span>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
-                                    <div class="text-slate-700 font-semibold truncate">
-                                        🏫 <strong>School:</strong> ${escapeHtml(student.school)}
-                                    </div>
-                                    <div class="text-slate-700 font-semibold truncate">
-                                        🎓 <strong>Grade:</strong> ${escapeHtml(student.grade)}
-                                    </div>
-                                    <div class="text-slate-700 font-semibold truncate sm:col-span-2">
-                                        📚 <strong>Subject:</strong> <span class="text-[#1C2D4A] font-extrabold">${escapeHtml(student.subject)}</span>
-                                    </div>
-                                    <div class="text-slate-700 font-semibold sm:col-span-2">
-                                        💻 <strong>Mode:</strong> ${escapeHtml(student.mode)}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card Action Bar -->
-                        <div class="space-y-2">
-                            <button onclick="promptParentAuth(${escapeHtml(JSON.stringify(student.id))})" class="w-full bg-[#F5A623] hover:bg-amber-400 active:scale-98 text-[#1C2D4A] font-extrabold py-2.5 px-3 rounded-xl text-xs transition shadow-md border border-amber-600/40 flex items-center justify-center gap-2">
-                                <span>View SKILLS Report 📊</span>
-                            </button>
-
-                            ${isAdminLoggedIn ? `
-                                <div class="flex items-center gap-2 pt-1.5 border-t border-slate-300">
-                                    <button onclick="openEditStudentModal(${escapeHtml(JSON.stringify(student.id))})" class="flex-1 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-1.5 text-[11px] rounded-lg transition">
-                                        ✏️ Edit Details
-                                    </button>
-                                    <button onclick="deleteStudent(${escapeHtml(JSON.stringify(student.id))})" class="bg-red-600 hover:bg-red-500 text-white font-bold py-1.5 px-3 text-[11px] rounded-lg transition">
-                                        🗑️
-                                    </button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-                grid.insertAdjacentHTML('beforeend', cardHtml);
-            });
-        }
-
-        // --- PARENT CONFIDENTIAL AUTHENTICATION ---
-        function promptParentAuth(studentId) {
-            const student=studentsList.find(s=>s.id===studentId);
-            if(!student) return;
-            if(requireAdminUi()) { openSkillsReportModal(student); return; }
-            activeStudentForAuth=student;
-            $('parentAuthStudentName').innerText='Student: '+student.name;
-            $('parentPasswordInput').value='';
-            $('parentAuthErrorMsg').classList.add('hidden');
-            $('parentAuthModal').classList.remove('hidden');
-        }
-        function closeParentAuthModal() {
-            $('parentAuthModal').classList.add('hidden');
-            $('parentPasswordInput').value='';
-            activeStudentForAuth=null;
-        }
-        async function handleParentAuthSubmit(event) {
+        async function handleLoginSubmit(event) {
             event.preventDefault();
-            const selected=activeStudentForAuth;
-            if(!selected) return;
-            const form=event.currentTarget;
-            const password=$('parentPasswordInput').value.trim();
-            $('parentPasswordInput').value='';
-            $('parentAuthErrorMsg').classList.add('hidden');
-            setFormBusy(form,true);
-            try {
-                const result=await api('parentLogin',{studentId:selected.id,password});
-                if(activeStudentForAuth!==selected) return;
-                closeParentAuthModal();
-                openSkillsReportModal(result.student);
-            } catch(error) {
-                if(activeStudentForAuth===selected) showError('parentAuthErrorMsg',error.message);
-            } finally { setFormBusy(form,false); }
-        }
-        // --- SKILLS REPORT ---
-        function openSkillsReportModal(student) {
-            if(!student || !student.weeks) return;
-            activeStudentForModal=student;
-            $('reportModalStudentName').textContent=student.name;
-            $('reportModalPackageBadge').innerHTML='<i class="fa-solid fa-graduation-cap"></i> '+escapeHtml(student.packageTier);
-            $('reportModalSubDetails').textContent=[student.school,student.grade,student.subject,student.mode].join(' • ');
-            $('reportWeekSelect').value='week1';
-            $('adminModalControlBar').classList.toggle('hidden',!requireAdminUi());
-            renderActiveWeekData();
-            $('skillsReportModal').classList.remove('hidden');
-        }
-        function clearReportValues() {
-            ['reportModalStudentName','reportModalPackageBadge','reportModalSubDetails','reportTeacherFeedbackText','kpiCmsValue','kpiCmsDetail','kpiAccuracyValue','kpiEffortValue','kpiEffortText','kpiConfidenceValue','kpiPaceValue'].forEach(id=>$(id).textContent='—');
-        }
-        function closeSkillsReportModal() {
-            $('skillsReportModal').classList.add('hidden');
-            activeStudentForModal=null;
-            clearReportValues();
-            closeEditSkillsScoresModal();
-        }
-        function renderActiveWeekData() {
-            if(!activeStudentForModal) return;
-            const key=$('reportWeekSelect').value;
-            const w=activeStudentForModal.weeks[key];
-            $('teacherInsightWeekLabel').textContent=key.replace('week','Week ');
-            if(!w) {
-                $('reportTeacherFeedbackText').textContent='No report has been recorded for this week.';
-                ['kpiCmsValue','kpiCmsDetail','kpiAccuracyValue','kpiEffortValue','kpiEffortText','kpiConfidenceValue','kpiPaceValue'].forEach(id=>$(id).textContent='—');
-                return;
-            }
-            const pct=Number(w.total)>0?Math.round(Number(w.correct)/Number(w.total)*100):0;
-            $('reportTeacherFeedbackText').textContent=w.feedback || '—';
-            $('kpiCmsValue').textContent=pct+'%';
-            $('kpiCmsDetail').textContent=w.correct+' / '+w.total+' Correct';
-            $('kpiAccuracyValue').textContent=pct+'%';
-            $('kpiEffortValue').textContent='🎓'.repeat(Math.max(0,Math.min(5,Math.floor(Number(w.effort)||0))));
-            $('kpiEffortText').textContent='Rating: '+w.effort+' / 5';
-            $('kpiConfidenceValue').textContent=w.confidence+'/5';
-            $('kpiPaceValue').textContent=w.pace+' min/q';
-        }
-
-        // --- ADMIN LOGIN ---
-        function toggleAdminAuthModal() {
-            if(requireAdminUi()) { logoutAdmin(); return; }
-            $('adminPasswordInput').value='';
-            $('adminLoginErrorMsg').classList.add('hidden');
-            $('adminLoginModal').classList.remove('hidden');
-        }
-        function closeAdminLoginModal() {
-            $('adminLoginModal').classList.add('hidden');
-            $('adminPasswordInput').value='';
-        }
-        async function handleAdminLoginSubmit(event) {
-            event.preventDefault();
+            if(loginPending || operationBusy || isAdmin) return;
             const form=event.currentTarget;
             const password=$('adminPasswordInput').value;
             $('adminPasswordInput').value='';
-            $('adminLoginErrorMsg').classList.add('hidden');
+            $('loginErrorMsg').classList.add('hidden');
+            const generation=loginGeneration;
+            loginPending=true;
             setFormBusy(form,true);
             try {
-                const result=await api('adminLogin',{password});
-                if($('adminLoginModal').classList.contains('hidden')) {
-                    api('logout',{token:result.token}).catch(()=>{});
-                    return;
+                const result=await requestApi('adminLogin',{password});
+                if(generation!==loginGeneration || $('loginModal').classList.contains('hidden')) {
+                    requestApi('logout',{token:result.token}).catch(()=>{}); return;
                 }
+                if(typeof result.token!=='string' || !Array.isArray(result.students)) throw new Error('Invalid login response.');
                 adminToken=result.token;
-                isAdminLoggedIn=true;
-                publicLoadId++;
+                isAdmin=true;
+                loadGeneration++;
                 clearTimeout(sessionTimer);
                 sessionTimer=setTimeout(()=>logoutAdmin(),result.expiresIn*1000);
-                closeParentAuthModal();
-                closeSkillsReportModal();
-                closeAdminLoginModal();
+                closeModals();
+                updateAdminUI();
                 setRecords(result.students);
-                updateAdminUiState();
-                setSyncIndicator('synced','Cloud Synced');
+                status('live');
             } catch(error) {
-                showError('adminLoginErrorMsg',error.message);
-            } finally { setFormBusy(form,false); }
+                $('loginErrorMsg').textContent=error.message;
+                $('loginErrorMsg').classList.remove('hidden');
+            } finally { loginPending=false; setFormBusy(form,false); }
         }
         function logoutAdmin(revoke=true) {
-            const old=adminToken;
+            const oldToken=adminToken;
             adminToken=null;
-            isAdminLoggedIn=false;
+            isAdmin=false;
+            dataReady=false;
+            operationBusy=false;
+            loadGeneration++;
+            loginGeneration++;
+            studentsData=[];
             clearTimeout(sessionTimer);
-            studentsList=[];
-            closeSkillsReportModal();
-            closeParentAuthModal();
-            closeAdminLoginModal();
-            closeAddStudentModal();
-            closeChangeAdminPassModal();
-            closeBackendConfigModal();
-            closeDeleteConfirmModal();
-            // Remove sensitive values left in closed admin forms.
-            ['editStudentId','formStudentName','formSchool','formGrade','formSubject','formParentPass','formRemainingHours','formTotalHours','editTeacherFeedbackInput','editCorrectInput','editTotalInput','editEffortInput','editConfidenceInput','editPaceInput','currentAdminPassInput','newAdminPassInput'].forEach(id=>$(id).value='');
-            updateAdminUiState();
-            renderLoadingSkeletons();
-            fetchFromGoogleSheets();
-            if(revoke && old) api('logout',{token:old}).catch(()=>{});
+            closeModals();
+            $('studentForm').reset();
+            $('studentId').value='';
+            updateAdminUI();
+            fetchStudentsDataDirect();
+            if(revoke && oldToken) requestApi('logout',{token:oldToken}).catch(()=>{});
         }
-        function updateAdminUiState() {
-            $('adminBtnLabel').innerText=requireAdminUi()?'Admin Mode On':'🔒 Admin Login';
-            $('adminBtnIcon').className=requireAdminUi()?'fa-solid fa-user-check text-xs':'fa-solid fa-lock text-xs';
-            $('adminToolbar').classList.toggle('hidden',!requireAdminUi());
-            $('adminModalControlBar').classList.toggle('hidden',!requireAdminUi());
-            renderStudentGrid();
+        function openPasswordModal() {
+            if(!isAdmin || !adminToken || operationBusy) return;
+            $('currentPassword').value='';
+            $('newPassword').value='';
+            $('passwordChangeError').classList.add('hidden');
+            $('passwordModal').classList.remove('hidden');
         }
-        function openChangeAdminPassModal() {
-            if(!requireAdminUi()) return;
-            $('currentAdminPassInput').value='';
-            $('newAdminPassInput').value='';
-            $('changeAdminPassMsg').textContent='';
-            $('changeAdminPassModal').classList.remove('hidden');
-        }
-        function closeChangeAdminPassModal() {
-            $('changeAdminPassModal').classList.add('hidden');
-            $('currentAdminPassInput').value='';
-            $('newAdminPassInput').value='';
-        }
-        async function handleChangeAdminPassSubmit(event) {
+        async function handlePasswordChange(event) {
             event.preventDefault();
-            if(!requireAdminUi()||adminBusy) return;
-            const currentPassword=$('currentAdminPassInput').value;
-            const newPassword=$('newAdminPassInput').value;
+            if(!isAdmin || !adminToken || operationBusy) return;
             const form=event.currentTarget;
-            $('currentAdminPassInput').value='';
-            $('newAdminPassInput').value='';
-            await saveAdmin('changeAdminPassword',{currentPassword,newPassword},()=>{
-                alert('Master password updated. Please sign in again.');
+            const currentPassword=$('currentPassword').value;
+            const newPassword=$('newPassword').value;
+            $('currentPassword').value='';
+            $('newPassword').value='';
+            $('passwordChangeError').classList.add('hidden');
+            operationBusy=true;
+            setFormBusy(form,true);
+            try {
+                await adminRequest('changeAdminPassword',{currentPassword,newPassword});
+                alert('Admin password updated. Please log in again.');
                 logoutAdmin(false);
-            },form);
+            } catch(error) {
+                $('passwordChangeError').textContent=error.message;
+                $('passwordChangeError').classList.remove('hidden');
+                if(!error.code) { alert('Password change was not confirmed. Try signing in again to verify.'); logoutAdmin(); }
+            } finally { operationBusy=false; setFormBusy(form,false); }
         }
 
-        // --- ADD / EDIT STUDENT ---
-        function openAddStudentModal() {
-            if(!requireAdminUi()) return;
-            $('addStudentModalTitle').textContent='Add New Student Portfolio';
-            ['editStudentId','formStudentName','formSchool','formGrade','formSubject','formParentPass'].forEach(id=>$(id).value='');
-            $('formMode').value='Online';
-            $('formPackage').value='MASTERY PACKAGE';
-            $('formRemainingHours').value='5';
-            $('formTotalHours').value='7';
-            $('formParentPass').required=true;
-            $('formParentPass').placeholder='At least 10 characters';
-            $('parentPasswordLabel').textContent='Parent Specific Password';
-            $('addStudentModal').classList.remove('hidden');
+        function updateAdminUI() {
+            let btnText = document.getElementById('authBtnText');
+            let authIcon = document.getElementById('authIcon');
+            let triggerBtn = document.getElementById('adminTriggerBtn');
+            let addBtn = document.getElementById('addPackageBtn');
+            const passBtn = document.getElementById('changePasswordBtn');
+            passBtn.classList.toggle('hidden', !isAdmin);
+            passBtn.classList.toggle('flex', isAdmin);
+
+            if (isAdmin) {
+                btnText.innerText = 'Admin Active';
+                authIcon.className = 'fa-solid fa-shield-check';
+                triggerBtn.classList.remove('bg-amber-600', 'hover:bg-amber-500');
+                triggerBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+                addBtn.classList.remove('hidden');
+                addBtn.classList.add('flex');
+            } else {
+                btnText.innerText = 'Admin Login';
+                authIcon.className = 'fa-solid fa-lock';
+                triggerBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                triggerBtn.classList.add('bg-amber-600', 'hover:bg-amber-500');
+                addBtn.classList.add('hidden');
+                addBtn.classList.remove('flex');
+            }
         }
-        function openEditStudentModal(id) {
-            if(!requireAdminUi()) return;
-            const s=studentsList.find(s=>s.id===id);
-            if(!s) return;
-            $('addStudentModalTitle').textContent='Edit '+s.name+"'s Portfolio";
-            $('editStudentId').value=s.id;
-            const mapping={formStudentName:'name',formSchool:'school',formGrade:'grade',formSubject:'subject',formMode:'mode',formPackage:'packageTier',formRemainingHours:'remainingHours',formTotalHours:'totalHours'};
-            Object.entries(mapping).forEach(([id,key])=>$(id).value=s[key]);
-            $('formParentPass').value='';
-            $('formParentPass').required=false;
-            $('formParentPass').placeholder='Leave blank to keep existing password';
-            $('parentPasswordLabel').textContent='Reset Parent Password (optional)';
-            $('addStudentModal').classList.remove('hidden');
+
+        function renderStudents() {
+            const grid = document.getElementById('studentGrid');
+            document.getElementById('totalStudentsCount').innerText = studentsData.length;
+
+            if (studentsData.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-800/50 border border-slate-700 rounded-2xl">
+                        <p class="text-slate-400 text-sm">No student packages found.</p>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            studentsData.forEach(student => {
+                let remHours = parseFloat(student.remainingHours) || 0;
+                let totHours = parseFloat(student.totalHours) || 1;
+                let rawPercentage = (remHours / totHours) * 100;
+                if (rawPercentage > 100) rawPercentage = 100;
+                if (rawPercentage < 0) rawPercentage = 0;
+                let percentage = rawPercentage.toFixed(1);
+
+                const radius = 54;
+                const circumference = 2 * Math.PI * radius;
+                const strokeDashoffset = circumference - (rawPercentage / 100) * circumference;
+
+                html += `
+                <div class="bg-[#FEF9E7] text-slate-900 rounded-3xl p-6 shadow-xl flex flex-col justify-between relative border border-blue-200">
+                    ${isAdmin ? `
+                    <div class="absolute top-4 right-4 flex items-center gap-1.5 z-20">
+                        <button onclick="openEditModal(${escapeHtml(JSON.stringify(String(student.id)))})" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center shadow transition" title="Edit">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                        <button onclick="deleteStudent(${escapeHtml(JSON.stringify(String(student.id)))})" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center shadow transition" title="Delete">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>` : ''}
+
+                    <div class="flex flex-col items-center my-3 relative">
+                        <div class="relative w-40 h-40 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="80" cy="80" r="${radius}" stroke="#EDE6DA" stroke-width="15" fill="transparent" />
+                                <circle cx="80" cy="80" r="${radius}" stroke="#ef4444" stroke-width="15" stroke-dasharray="${circumference}" stroke-dashoffset="${strokeDashoffset}" stroke-linecap="round" fill="transparent" class="transition-all duration-500" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-3xl font-black text-slate-900">${percentage}%</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Remaining</span>
+                            </div>
+                        </div>
+
+                        <div class="absolute right-4 bottom-0 w-14 h-14 rounded-full border-2 border-white shadow-md overflow-hidden bg-white z-10">
+                            <img src="${escapeHtml(safeAvatar(student.avatar))}" alt="${escapeHtml(student.name)}" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="mt-2 space-y-3">
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-base tracking-tight flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-blue-600"></i> ${escapeHtml(student.packageName)}
+                            </h3>
+                            <p class="text-sm md:text-base font-extrabold text-red-600 mt-0.5">Remaining Hours: ${remHours} / ${totHours}</p>
+                        </div>
+
+                        <div class="space-y-1.5 text-xs text-slate-700 border-t border-blue-200/60 pt-3 font-medium">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-user text-blue-600 w-4"></i>
+                                <span class="font-black text-slate-900">${escapeHtml(student.name)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-school text-blue-600 w-4"></i>
+                                <span class="font-black text-slate-900">${escapeHtml(student.school || 'School N/A')}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-blue-600 w-4"></i>
+                                <span class="font-black text-slate-900">${escapeHtml(student.yearLevel)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-book text-blue-600 w-4"></i>
+                                <span class="font-black text-slate-900 truncate">${escapeHtml(student.course)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-laptop text-blue-600 w-4"></i>
+                                <span class="font-semibold text-slate-800">${escapeHtml(student.modality)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            grid.innerHTML = html;
         }
-        function closeAddStudentModal() {
-            $('addStudentModal').classList.add('hidden');
-            $('formParentPass').value='';
+
+        function openAddModal() {
+            if (!canEdit()) return;
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-user-plus text-amber-500"></i> Add Student Package';
+            document.getElementById('studentForm').reset();
+            editingRevision = '';
+            document.getElementById('studentId').value = '';
+            document.getElementById('studentAvatar').value = 'https://iili.io/ndL8PQj.png';
+            document.getElementById('studentModal').classList.remove('hidden');
         }
-        async function handleAddStudentSubmit(event) {
+
+        function openEditModal(id) {
+            if (!canEdit()) return;
+            const student = studentsData.find(s => s.id == id);
+            if (!student) return;
+            editingRevision = student.revision;
+
+            document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> Edit Student Package';
+            document.getElementById('studentId').value = student.id;
+            document.getElementById('packageName').value = student.packageName;
+            document.getElementById('remainingHours').value = student.remainingHours;
+            document.getElementById('totalHours').value = student.totalHours;
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('school').value = student.school || '';
+            document.getElementById('studentAvatar').value = student.avatar || 'https://iili.io/ndL8PQj.png';
+            document.getElementById('yearLevel').value = student.yearLevel;
+            document.getElementById('modality').value = student.modality;
+            document.getElementById('course').value = student.course;
+
+            document.getElementById('studentModal').classList.remove('hidden');
+        }
+
+        function closeModals() {
+            document.getElementById('studentModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('passwordModal').classList.add('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            editingRevision = '';
+        }
+
+        async function saveData(action,fields,form) {
+            if(!canEdit()) return;
+            operationBusy=true;
+            if(form) setFormBusy(form,true);
+            const previousToken=adminToken;
+            status('saving');
+            try {
+                const result=await adminRequest(action,fields);
+                setRecords(result.students);
+                status('live');
+                closeModals();
+            } catch(error) {
+                if(adminToken===previousToken) {
+                    if(error.code==='INVALID_INPUT' || error.code==='STORAGE_LIMIT') {
+                        status('live');
+                        alert(error.message);
+                    } else {
+                        status('uncertain');
+                        dataReady=false;
+                        alert(error.message+' The tracker will reload the live data before you make another change.');
+                        closeModals();
+                    }
+                } else { alert(error.message); }
+            } finally {
+                operationBusy=false;
+                if(form) setFormBusy(form,false);
+                if(!dataReady && adminToken===previousToken) fetchStudentsDataDirect();
+            }
+        }
+        async function handleFormSubmit(event) {
             event.preventDefault();
-            if(!requireAdminUi()||adminBusy) return;
-            const student={
-                id:$('editStudentId').value,
-                name:$('formStudentName').value.trim().toUpperCase(),
-                school:$('formSchool').value.trim(),grade:$('formGrade').value.trim(),
-                subject:$('formSubject').value.trim().toUpperCase(),mode:$('formMode').value,
-                packageTier:$('formPackage').value,remainingHours:Number($('formRemainingHours').value),
-                totalHours:Number($('formTotalHours').value)
+            if(!canEdit()) return;
+            const id=$('studentId').value;
+            const studentObj={
+                id,
+                packageName:$('packageName').value.trim(),
+                remainingHours:Number($('remainingHours').value),
+                totalHours:Number($('totalHours').value),
+                name:$('studentName').value.trim(),
+                school:$('school').value.trim(),
+                avatar:$('studentAvatar').value.trim(),
+                yearLevel:$('yearLevel').value.trim(),
+                modality:$('modality').value,
+                course:$('course').value.trim()
             };
-            await saveAdmin('saveStudent',{student,newPassword:$('formParentPass').value.trim()},()=>{
-                closeAddStudentModal();
-            },event.currentTarget);
+            await saveData('savePackage',{student:studentObj,revision:editingRevision},event.currentTarget);
         }
-        function deleteStudent(id) {
-            if(!requireAdminUi()) return;
-            const s=studentsList.find(s=>s.id===id);
-            if(!s) return;
-            pendingDeleteStudentId=id;
-            $('deleteConfirmText').textContent='Are you sure you want to remove '+s.name+" from VectorEd Academy's active roster?";
-            $('deleteConfirmModal').classList.remove('hidden');
-        }
-        function closeDeleteConfirmModal() {
-            $('deleteConfirmModal').classList.add('hidden');
-            pendingDeleteStudentId=null;
-        }
-        $('confirmDeleteBtn').addEventListener('click',async()=>{
-            if(!pendingDeleteStudentId||!requireAdminUi()) return;
-            const studentId=pendingDeleteStudentId;
-            await saveAdmin('deleteStudent',{studentId},()=>closeDeleteConfirmModal());
-        });
-        function openEditSkillsScoresModal() {
-            if(!activeStudentForModal||!requireAdminUi()) return;
-            const key=$('reportWeekSelect').value;
-            const w=activeStudentForModal.weeks[key] || {correct:0,total:1,effort:1,confidence:1,pace:2,feedback:''};
-            $('editWeekTitleLabel').textContent=key.replace('week','Week ');
-            const fields={editCorrectInput:'correct',editTotalInput:'total',editEffortInput:'effort',editConfidenceInput:'confidence',editPaceInput:'pace',editTeacherFeedbackInput:'feedback'};
-            Object.entries(fields).forEach(([id,k])=>$(id).value=w[k]);
-            $('editSkillsScoresModal').classList.remove('hidden');
-        }
-        function closeEditSkillsScoresModal() {
-            $('editSkillsScoresModal').classList.add('hidden');
-            $('editTeacherFeedbackInput').value='';
-        }
-        async function handleEditSkillsScoresSubmit(event) {
-            event.preventDefault();
-            if(!activeStudentForModal||!requireAdminUi()||adminBusy) return;
-            const id=activeStudentForModal.id;
-            const weekKey=$('reportWeekSelect').value;
-            const week={
-                correct:Number($('editCorrectInput').value),total:Number($('editTotalInput').value),
-                effort:Number($('editEffortInput').value),confidence:Number($('editConfidenceInput').value),
-                pace:Number($('editPaceInput').value),feedback:$('editTeacherFeedbackInput').value.trim()
-            };
-            await saveAdmin('saveWeek',{studentId:id,weekKey,week},()=>{
-                const updated=studentsList.find(s=>s.id===id);
-                if(updated && activeStudentForModal && activeStudentForModal.id===id) {
-                    activeStudentForModal=updated;
-                    renderActiveWeekData();
-                }
-                closeEditSkillsScoresModal();
-            },event.currentTarget);
+        async function deleteStudent(id) {
+            if(!canEdit()) return;
+            const student=studentsData.find(s=>String(s.id)===String(id));
+            if(!student) return;
+            if(confirm('Are you sure you want to remove this student package?')) {
+                await saveData('deletePackage',{studentId:String(id),revision:student.revision});
+            }
         }
     </script>
 </body>
